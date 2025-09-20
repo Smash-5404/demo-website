@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Swifty Dashboard</title>
+  <link rel="stylesheet" href="assets/css/dashboard.css" />
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.4/css/jquery.dataTables.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="dashboard-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <h2 class="logo">Swifty</h2>
+      <nav>
+  <a href="dashboard.html" class="active">Dashboard</a>
+  <a href="products.html">Products</a>
+  <a href="#orders">Orders</a>
+  <a href="#reports">Reports</a>
+  <a href="#settings">Settings</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Topbar -->
+      <header class="topbar">
+        <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+        <div class="user-info">
+          <span>👤 Welcome, <strong id="loggedUser">Kali</strong></span>
+  <!-- Consider making user info dynamic in future -->
+        </div>
+        <button class="btn-logout" id="logoutBtn">Logout</button>
+      </header>
+
+      <div class="content">
+  <h1>Sales Dashboard</h1>
+
+  <!-- Row: Cards + Chart -->
+  <section class="stats-row">
+    <div class="card"><h3 id="totalSales">0</h3><p>Total Sales</p></div>
+    <div class="card"><h3 id="totalOrders">0</h3><p>Total Orders</p></div>
+    <div class="card"><h3 id="totalRevenue">$0</h3><p>Total Revenue</p></div>
+
+    <!-- Chart in same row -->
+    <div class="chart-card">
+      <canvas id="salesChart"></canvas>
+    </div>
+  </section>
+
+  <!-- Filters + Orders -->
+  <section class="filters">
+    <h2>Filters</h2>
+    <div class="filter-controls">
+      <label>Product:</label>
+      <select id="productFilter">
+        <option value="all">All</option>
+        <option value="Organic Fertilizer">Organic Fertilizer</option>
+        <option value="Smart Irrigation">Smart Irrigation</option>
+        <option value="High-Yield Seeds">High-Yield Seeds</option>
+      </select>
+      <label>From:</label><input type="date" id="startDate" />
+      <label>To:</label><input type="date" id="endDate" />
+      <button id="applyFilters">Apply</button>
+      <button id="exportCSV">Export CSV</button>
+    </div>
+  </section>
+
+  <section class="orders">
+    <h2>Orders</h2>
+    <table id="ordersTable" class="display nowrap" style="width:100%">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Product</th>
+          <th>Qty</th>
+          <th>Total</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+  </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+  <script src="https://cdn.datatables.net/responsive/2.4.1/js/dataTables.responsive.min.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+</body>
+</html>
